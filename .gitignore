@@ -1,0 +1,16 @@
+# API キー
+.env
+
+# 動画ファイル（大容量のためコミットしない）
+videos/*
+!videos/.gitkeep
+
+# 中間生成物
+extracted_texts.json
+manual.md
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
