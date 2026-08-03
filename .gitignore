@@ -1,0 +1,16 @@
+# 環境変数・秘密情報
+.env
+
+# 動画ファイル(容量が大きいためコミットしない)
+videos/*
+!videos/.gitkeep
+
+# 生成物
+extracted_texts.json
+manual.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
