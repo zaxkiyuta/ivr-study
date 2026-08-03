@@ -1,0 +1,17 @@
+# 秘密情報
+.env
+
+# API 生成物・中間ファイル
+extracted_texts.json
+manual.md
+
+# 動画ファイル（サイズが大きいためコミットしない）
+videos/*
+!videos/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
