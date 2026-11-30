@@ -177,6 +177,7 @@ function answer(j){
   save();
   const feed = document.getElementById("qFeed");
   feed.className = "feedback "+(ok?"ok":"ng");
+  feed.style.display = "block";
   feed.innerHTML = (ok?"⭕ 正解！":"❌ 不正解")+"<br><b>正解："+(q.answer+1)+". "+q.choices[q.answer]+"</b><br>"+q.ex;
   document.getElementById("nextBtn").classList.remove("hidden");
   document.getElementById("nextBtn").textContent = s.i+1>=s.ids.length ? "結果を見る" : "次へ";
