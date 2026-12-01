@@ -150,7 +150,7 @@ function refreshHome(){
     : '<p class="sub">まだ記録がありません。</p>';
   const w = weakIds();
   document.getElementById("notes").innerHTML = w.length
-    ? w.slice(0,50).map(id=>{ const q=DATA.pool[id]; return '<div class="note-item"><b>'+q.cat+'</b>：'+q.q+'<br>→ 正解：'+q.choices[q.answer]+'｜'+q.ex+'</div>'; }).join("")
+    ? w.slice(0,50).map(id=>{ const q=DATA.pool[id]; const r=store.rec[id]; const mine = (r&&typeof r.m==="number") ? '<br>→ あなたの回答：'+q.choices[r.m] : ''; return '<div class="note-item"><b>'+q.cat+'</b>：'+q.q+mine+'<br>→ 正解：'+q.choices[q.answer]+'｜'+q.ex+'</div>'; }).join("")
     : '<p class="sub">間違えた問題がここにたまります。</p>';
 }
 
@@ -203,14 +203,14 @@ function answer(j){
   btns.forEach((b,k)=>{ b.disabled = true; if(k===q.answer) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); else b.classList.add("dim"); });
   const ok = j === q.answer;
   const r = store.rec[id] || {a:0,c:0,w:false};
-  r.a++; if(ok){ r.c++; r.w=false; s.correct++; } else { r.w=true; s.wrong.push(id); }
+  r.a++; if(ok){ r.c++; r.w=false; delete r.m; s.correct++; } else { r.w=true; r.m=j; s.wrong.push({id:id,pick:j}); }
   store.rec[id] = r;
   store.days[today()] = (store.days[today()]||0)+1;
   save();
   const feed = document.getElementById("qFeed");
   feed.className = "feedback "+(ok?"ok":"ng");
   feed.style.display = "block";
-  feed.innerHTML = (ok?"⭕ 正解！":"❌ 不正解")+"<br><b>正解："+(q.answer+1)+". "+q.choices[q.answer]+"</b><br>"+q.ex;
+  feed.innerHTML = (ok?"⭕ 正解！":"❌ 不正解　あなたの回答："+(j+1)+". "+q.choices[j])+"<br><b>正解："+(q.answer+1)+". "+q.choices[q.answer]+"</b><br>"+q.ex;
   document.getElementById("nextBtn").classList.remove("hidden");
   document.getElementById("nextBtn").textContent = s.i+1>=s.ids.length ? "結果を見る" : "次へ";
 }
@@ -227,7 +227,7 @@ function showResult(){
   document.getElementById("rTitle").textContent = s.title+" の結果";
   document.getElementById("rScore").textContent = s.correct+" / "+s.ids.length+"問 正解（"+pct+"%）　所要時間 "+min+"分"+sec+"秒";
   document.getElementById("rList").innerHTML = s.wrong.length
-    ? "<h3>間違えた問題</h3>"+s.wrong.map(id=>{ const q=DATA.pool[id]; return '<div class="note-item">'+q.q+'<br>→ 正解：'+q.choices[q.answer]+'｜'+q.ex+'</div>'; }).join("")
+    ? "<h3>間違えた問題</h3>"+s.wrong.map(e=>{ const q=DATA.pool[e.id]; return '<div class="note-item">'+q.q+'<br>→ あなたの回答：'+q.choices[e.pick]+'<br>→ 正解：'+q.choices[q.answer]+'｜'+q.ex+'</div>'; }).join("")
     : "<p>全問正解です 🎉</p>";
   session = null;
   refreshHome();
