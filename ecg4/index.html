@@ -111,6 +111,7 @@ a{color:#0a6c4f}
     <div id="qChoices"></div>
     <div id="qFeed" class="feedback"></div>
     <div class="row" style="margin-top:12px">
+      <button id="prevBtn" class="sub2 hidden" onclick="prevQ()">← 前の問題</button>
       <button id="nextBtn" class="hidden" onclick="nextQ()">次へ</button>
       <button class="sub2" onclick="quitQuiz()">中断して戻る</button>
     </div>
@@ -258,7 +259,7 @@ function fillSelectors(){
 
 function startQuiz(ids, title, src, topic, fromOffset){
   if(!ids.length){ alert("対象の問題がありません"); return; }
-  session = { ids: ids, i: 0, correct: 0, wrong: [], title: title, start: Date.now(), src: src||"pool", topic: (topic===undefined?null:topic), fromOffset: fromOffset||0 };
+  session = { ids: ids, i: 0, correct: 0, wrong: [], ans: {}, title: title, start: Date.now(), src: src||"pool", topic: (topic===undefined?null:topic), fromOffset: fromOffset||0 };
   document.getElementById("home").classList.add("hidden");
   document.getElementById("result").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
@@ -295,11 +296,12 @@ function showQ(){
     b.onclick = ()=>answer(j);
     box.appendChild(b);
   });
+  document.getElementById("prevBtn").classList.toggle("hidden", s.i<=0);
+  if(s.ans && s.ans[s.i]!==undefined){ paintAnswered(s.ans[s.i]); }
 }
 function answer(j){
   const s = session, id = s.ids[s.i], q = qOf(s.src, id);
-  const btns = document.querySelectorAll(".choice");
-  btns.forEach((b,k)=>{ b.disabled = true; if(k===q.answer) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); else b.classList.add("dim"); });
+  s.ans[s.i] = j;
   const ok = j === q.answer;
   const RC = s.src==="book" ? store.brec : store.rec;
   const r = RC[id] || {a:0,c:0,w:false};
@@ -308,6 +310,13 @@ function answer(j){
   if(s.src==="book" && s.topic!==null){ store.bpos[s.topic] = (store.bpos[s.topic]||0); const idxInTopic = s.i + (s.fromOffset||0); if(idxInTopic+1 > store.bpos[s.topic]) store.bpos[s.topic] = idxInTopic+1; }
   store.days[today()] = (store.days[today()]||0)+1;
   save();
+  paintAnswered(j);
+}
+function paintAnswered(j){
+  const s = session, id = s.ids[s.i], q = qOf(s.src, id);
+  const ok = j === q.answer;
+  const btns = document.querySelectorAll(".choice");
+  btns.forEach((b,k)=>{ b.disabled = true; if(k===q.answer) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); else b.classList.add("dim"); });
   const feed = document.getElementById("qFeed");
   feed.className = "feedback "+(ok?"ok":"ng");
   feed.style.display = "block";
@@ -329,6 +338,9 @@ function answer(j){
 function nextQ(){
   session.i++;
   if(session.i>=session.ids.length){ showResult(); } else { showQ(); }
+}
+function prevQ(){
+  if(session && session.i>0){ session.i--; showQ(); }
 }
 function showResult(){
   const s = session;
