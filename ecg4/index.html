@@ -228,7 +228,7 @@ function n300CTr(lead,cfg){
 }
 function n300Draw(cv,cfg){
   if(!cv)return;const cw=cv.parentElement.clientWidth||360,S=cw/326,PX_MV=S*10,PX_S=S*25,SH=S*28,CAL=S*14,TRW=PX_S*DUR,COLW=CAL+TRW,GAP=S*6,LM=S*6,RM=S*6,TM=S*14,BM=S*8,CW=LM+COLW+GAP+COLW+RM,CH=TM+SH*6+BM;
-  cv.width=CW;cv.height=CH;const ctx=cv.getContext('2d');
+  const K=3;cv.width=CW*K;cv.height=CH*K;const ctx=cv.getContext('2d');ctx.scale(K,K);
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,CW,CH);
   const gx=LM,gy=TM,gw=CW-LM-RM,gh=SH*6;
   ctx.lineWidth=.3;ctx.strokeStyle='#FDDDE0'; 
