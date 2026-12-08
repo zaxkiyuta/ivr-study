@@ -227,7 +227,7 @@ function n300CTr(lead,cfg){
   return b;
 }
 function n300Draw(cv,cfg){
-  if(!cv)return;const cw=cv.parentElement.clientWidth||360,S=cw/326,PX_MV=S*10,PX_S=S*25,SH=S*28,CAL=S*14,TRW=PX_S*DUR,COLW=CAL+TRW,GAP=S*6,LM=S*6,RM=S*6,TM=S*14,BM=S*8,CW=LM+COLW+GAP+COLW+RM,CH=TM+SH*6+BM;
+  if(!cv)return;const cw=(cv.dataset&&cv.dataset.w)?Number(cv.dataset.w):(cv.parentElement.clientWidth||360),S=cw/326,PX_MV=S*10,PX_S=S*25,SH=S*28,CAL=S*14,TRW=PX_S*DUR,COLW=CAL+TRW,GAP=S*6,LM=S*6,RM=S*6,TM=S*14,BM=S*8,CW=LM+COLW+GAP+COLW+RM,CH=TM+SH*6+BM;
   const K=3;cv.width=CW*K;cv.height=CH*K;const ctx=cv.getContext('2d');ctx.scale(K,K);
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,CW,CH);
   const gx=LM,gy=TM,gw=CW-LM-RM,gh=SH*6;
@@ -445,8 +445,8 @@ function showQ(){
   document.getElementById("qProg").textContent = (s.i+1)+" / "+s.ids.length+"問";
   document.getElementById("qBar").style.width = (s.i/s.ids.length*100)+"%";
   document.getElementById("qText").textContent = "問"+(s.i+1)+". "+q.q;
-  document.getElementById("qFig").innerHTML = s.src==="book" ? bookFig(q) : s.src==="n300" ? '<canvas id="n300cv" style="width:100%;display:block"></canvas>' : (q.fig || "");
-  if(s.src==="n300"){ setTimeout(()=>{ const cv=document.getElementById("n300cv"); if(cv && typeof n300Draw==="function") n300Draw(cv, {b:q.fc, n:q.fc, t:q.ft}); }, 40); }
+  document.getElementById("qFig").innerHTML = s.src==="book" ? bookFig(q) : s.src==="n300" ? '<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #f0d9dc;border-radius:8px"><canvas id="n300cv" style="display:block"></canvas></div><p class="sub" style="margin:6px 0 0">波形は大きく描画しています。横スクロールで全体を確認できます。</p>' : (q.fig || "");
+  if(s.src==="n300"){ setTimeout(()=>{ const cv=document.getElementById("n300cv"); if(cv && typeof n300Draw==="function"){ const pw=cv.parentElement.clientWidth||360; const W=Math.max(pw, 780); cv.dataset.w=String(W); cv.style.width=W+"px"; n300Draw(cv, {b:q.fc, n:q.fc, t:q.ft}); } }, 40); }
   const qtb = document.getElementById("qTableBtn");
   const hasT = s.src==="book" && s.topic!==null && BOOK.tables && BOOK.tables[s.topic];
   qtb.classList.toggle("hidden", !hasT);
