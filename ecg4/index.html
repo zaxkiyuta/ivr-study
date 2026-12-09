@@ -93,6 +93,8 @@ a{color:#0a6c4f}
   <div class="panel"><h2>🫀 モニター判読 300問ドリル（note購入・別枠）</h2>
     <p class="sub">既存の問題・購入500問・頻出テーマとは別枠です。note購入「モニター心電図の判読練習300問」（医療系資格ドリル研究所）を、5分野に分けて取り込みました。波形は購入アプリと同じ描画方式（12誘導）で表示します。解説は「一言で言うと」＋波形メモつき（2026-12-08）。</p>
     <div id="n300Topics"></div>
+    <div class="row"><button onclick="startN300Mix()">🔀 MIXドリル（全分野から30問）</button></div>
+    <p class="sub">5分野からランダムに30問。同じ診断の問題が続かないように並べています。</p>
     <div class="row"><button class="sub2" onclick="startN300Weak()">間違えた問題だけ復習（300問）</button></div>
   </div>
 
@@ -411,6 +413,24 @@ function startN300(t){
 function startN300Weak(){
   const ids = Object.keys(store.n3rec).filter(k=>store.n3rec[k].w).map(Number);
   startQuiz(shuffle(ids), "モニター300問 苦手復習", "n300", null);
+}
+function startN300Mix(){
+  const all = shuffle(N300.qs.map((q,i)=>i));
+  const picked = [];
+  const used = new Set();
+  let lastCat = null, lastT = -1;
+  for(const relax of [0,1,2]){
+    for(const i of all){
+      if(picked.length>=30) break;
+      if(used.has(i)) continue;
+      const q = N300.qs[i];
+      if(relax===0 && (q.cat===lastCat || q.t===lastT)) continue;
+      if(relax===1 && q.cat===lastCat) continue;
+      used.add(i); picked.push(i); lastCat = q.cat; lastT = q.t;
+    }
+    if(picked.length>=30) break;
+  }
+  startQuiz(picked, "モニター300問 MIX30", "n300", null);
 }
 function qOf(src, id){ return src==="book" ? BOOK.qs[id] : src==="ext" ? EXT.qs[id] : src==="n300" ? N300.qs[id] : DATA.pool[id]; }
 
