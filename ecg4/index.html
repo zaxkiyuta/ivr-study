@@ -422,7 +422,16 @@ function startN300Weak(){
   startQuiz(shuffle(ids), "モニター300問 苦手復習", "n300", null);
 }
 function startN300Mix(){
-  const all = shuffle(N300.qs.map((q,i)=>i));
+  // 覚えてしまわないよう、最近MIXで出た問題と解答回数の多い問題を後回しにする
+  const recent = new Set();
+  (store.mixlog||[]).slice(-3).forEach(e=>{ (e.ids||[]).forEach(id=>recent.add(id)); });
+  const all = N300.qs.map((q,i)=>i).sort((x,y)=>{
+    const rx = recent.has(x)?1:0, ry = recent.has(y)?1:0;
+    if(rx!==ry) return rx-ry;
+    const ax = store.n3rec[x]?store.n3rec[x].a:0, ay = store.n3rec[y]?store.n3rec[y].a:0;
+    if(ax!==ay) return ax-ay;
+    return Math.random()-0.5;
+  });
   const picked = [];
   const used = new Set();
   let lastCat = null, lastT = -1;
@@ -482,9 +491,15 @@ function showQ(){
   document.getElementById("nextBtn").classList.add("hidden");
   const box = document.getElementById("qChoices");
   box.innerHTML = "";
-  q.choices.forEach((c,j)=>{
+  // MIXでは選択肢の順番も毎回変える（答えの位置で覚えないため）
+  if(s.title.indexOf("MIX")>=0){
+    if(!s.perm) s.perm = {};
+    if(!s.perm[s.i]) s.perm[s.i] = shuffle(q.choices.map((c,j)=>j));
+  }
+  const order = (s.perm && s.perm[s.i]) ? s.perm[s.i] : q.choices.map((c,j)=>j);
+  order.forEach((j,pos)=>{
     const b = document.createElement("button");
-    b.className = "choice"; b.textContent = (j+1)+". "+c;
+    b.className = "choice"; b.textContent = (pos+1)+". "+q.choices[j];
     b.onclick = ()=>answer(j);
     box.appendChild(b);
   });
@@ -508,11 +523,12 @@ function paintAnswered(j){
   const s = session, id = s.ids[s.i], q = qOf(s.src, id);
   const ok = j === q.answer;
   const btns = document.querySelectorAll(".choice");
-  btns.forEach((b,k)=>{ b.disabled = true; if(k===q.answer) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); else b.classList.add("dim"); });
+  const order = (s.perm && s.perm[s.i]) ? s.perm[s.i] : q.choices.map((c,k)=>k);
+  btns.forEach((b,pos)=>{ const k=order[pos]; b.disabled = true; if(k===q.answer) b.classList.add("correct"); else if(k===j) b.classList.add("wrong"); else b.classList.add("dim"); });
   const feed = document.getElementById("qFeed");
   feed.className = "feedback "+(ok?"ok":"ng");
   feed.style.display = "block";
-  let fh = (ok?"⭕ 正解！":"❌ 不正解　あなたの回答："+(j+1)+". "+q.choices[j])+"<br><b>正解："+(q.answer+1)+". "+q.choices[q.answer]+"</b>";
+  let fh = (ok?"⭕ 正解！":"❌ 不正解　あなたの回答："+(order.indexOf(j)+1)+". "+q.choices[j])+"<br><b>正解："+(order.indexOf(q.answer)+1)+". "+q.choices[q.answer]+"</b>";
   if(s.src==="book" && q.lead){
     fh += '<div class="leadbox">💡 一言で言うと：'+esc(q.lead)+"</div>";
     if(q.wn) fh += waveBox(q.wn);
@@ -584,7 +600,7 @@ function showResult(){
     s.logged = true;
     if(!store.mixlog) store.mixlog = [];
     const d = new Date();
-    store.mixlog.push({date:today(), time:d.getHours()+":"+String(d.getMinutes()).padStart(2,"0"), total:s.ids.length, correct:s.correct, wrong:s.wrong.slice()});
+    store.mixlog.push({date:today(), time:d.getHours()+":"+String(d.getMinutes()).padStart(2,"0"), total:s.ids.length, correct:s.correct, wrong:s.wrong.slice(), ids:s.ids.slice()});
     save();
   }
   document.getElementById("quiz").classList.add("hidden");
