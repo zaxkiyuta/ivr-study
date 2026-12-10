@@ -98,6 +98,11 @@ a{color:#0a6c4f}
     <div class="row"><button class="sub2" onclick="startN300Weak()">間違えた問題だけ復習（300問）</button></div>
   </div>
 
+  <div class="panel"><h2>📁 MIX履歴フォルダ（日ごと）</h2>
+    <p class="sub">MIXドリル30問を解き終わるたび、その日のフォルダに記録されます。フォルダを開くと、間違えた問題の波形と、自分の回答・正解・解説を見直せます。</p>
+    <div id="mixFolders"></div>
+  </div>
+
   <div class="panel"><h2>🔗 べんりページ（購入問題集）</h2>
     <div class="row"><a href="practice500.html" style="text-decoration:none"><button>🎲 練習問題30問（ランダム）</button></a>
     <a href="flash.html" style="text-decoration:none"><button class="sub2">🃏 波形フラッシュカード</button></a></div>
@@ -272,6 +277,7 @@ function loadStore(){
   if(!store.erec) store.erec = {};
   if(!store.n3rec) store.n3rec = {};
   if(!store.bpos) store.bpos = {};
+  if(!store.mixlog) store.mixlog = [];
 }
 function login(u){
   USER = u; localStorage.setItem("ecg4_user", u);
@@ -307,6 +313,7 @@ function refreshHome(){
   refreshBook();
   refreshExt();
   refreshN300();
+  renderMixFolders();
 }
 
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -535,8 +542,51 @@ function nextQ(){
 function prevQ(){
   if(session && session.i>0){ session.i--; showQ(); }
 }
+function renderMixFolders(){
+  const box = document.getElementById("mixFolders");
+  if(!box) return;
+  const log = (store.mixlog||[]).slice().reverse();
+  if(!log.length){ box.innerHTML = '<p class="sub">まだ記録がありません。MIXドリルを解き終わると、ここに日ごとのフォルダができます。</p>'; return; }
+  const byDay = {};
+  log.forEach((e,ri)=>{ (byDay[e.date] = byDay[e.date]||[]).push({e:e, idx:store.mixlog.length-1-ri}); });
+  box.innerHTML = Object.keys(byDay).map(day=>{
+    const items = byDay[day].map(o=>{
+      const e=o.e;
+      return '<div class="note-item"><button class="sub2 mini" onclick="toggleMixDetail('+o.idx+')">📂 '+esc(e.time||"")+'　'+e.correct+' / '+e.total+'問 正解（間違い '+e.wrong.length+'問）</button>'
+        +'<div id="mixDetail'+o.idx+'" class="hidden"></div></div>';
+    }).join("");
+    return '<div style="margin-bottom:10px"><b>📁 '+esc(day)+'</b>'+items+'</div>';
+  }).join("");
+}
+function toggleMixDetail(idx){
+  const el = document.getElementById("mixDetail"+idx);
+  if(!el) return;
+  if(!el.classList.contains("hidden")){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  const e = store.mixlog[idx];
+  if(!e.wrong.length){ el.innerHTML = "<p>全問正解でした 🎉</p>"; el.classList.remove("hidden"); return; }
+  el.innerHTML = e.wrong.map((w,k)=>{
+    const q = qOf("n300", w.id);
+    const expl = q.lead ? ("💡 "+esc(q.lead)+"｜"+esc(q.ex2||q.ex||"")) : esc(q.ex||"");
+    return '<div class="note-item"><b>'+esc(q.q)+'</b>'
+      +'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #f0d9dc;border-radius:8px;margin:6px 0"><canvas id="mixcv'+idx+'_'+k+'" style="display:block"></canvas></div>'
+      +'→ あなたの回答：'+esc(q.choices[w.pick])+'<br>→ 正解：<b>'+esc(q.choices[q.answer])+'</b><br>'+expl+'</div>';
+  }).join("");
+  el.classList.remove("hidden");
+  e.wrong.forEach((w,k)=>{
+    const q = qOf("n300", w.id);
+    const cv = document.getElementById("mixcv"+idx+"_"+k);
+    if(cv && typeof n300Draw==="function"){ const pw=cv.parentElement.clientWidth||360; const W=Math.max(pw,780); cv.dataset.w=String(W); cv.style.width=W+"px"; n300Draw(cv,{b:q.fc,n:q.fc,t:q.ft}); }
+  });
+}
 function showResult(){
   const s = session;
+  if(s.title.indexOf("MIX")>=0 && !s.logged){
+    s.logged = true;
+    if(!store.mixlog) store.mixlog = [];
+    const d = new Date();
+    store.mixlog.push({date:today(), time:d.getHours()+":"+String(d.getMinutes()).padStart(2,"0"), total:s.ids.length, correct:s.correct, wrong:s.wrong.slice()});
+    save();
+  }
   document.getElementById("quiz").classList.add("hidden");
   document.getElementById("result").classList.remove("hidden");
   const pct = Math.round(s.correct/s.ids.length*100);
