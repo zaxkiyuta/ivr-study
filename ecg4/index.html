@@ -422,29 +422,28 @@ function startN300Weak(){
   startQuiz(shuffle(ids), "モニター300問 苦手復習", "n300", null);
 }
 function startN300Mix(){
-  // 覚えてしまわないよう、最近MIXで出た問題と解答回数の多い問題を後回しにする
+  // 偏らないよう、診断32種類からほぼ1問ずつ出す（30問）。
+  // 各診断の中では、最近MIXで出た問題と解答回数の多い問題を後回しにする。
   const recent = new Set();
   (store.mixlog||[]).slice(-3).forEach(e=>{ (e.ids||[]).forEach(id=>recent.add(id)); });
-  const all = N300.qs.map((q,i)=>i).sort((x,y)=>{
-    const rx = recent.has(x)?1:0, ry = recent.has(y)?1:0;
-    if(rx!==ry) return rx-ry;
-    const ax = store.n3rec[x]?store.n3rec[x].a:0, ay = store.n3rec[y]?store.n3rec[y].a:0;
-    if(ax!==ay) return ax-ay;
-    return Math.random()-0.5;
-  });
+  const score = i => (recent.has(i)?100:0) + (store.n3rec[i]?store.n3rec[i].a:0)*10 + Math.random();
+  const byCat = {};
+  N300.qs.forEach((q,i)=>{ (byCat[q.cat] = byCat[q.cat]||[]).push(i); });
+  // 診断ごとに一番「新しい」1問を候補にし、候補の新しさ順に30診断を選ぶ
+  const cand = Object.keys(byCat).map(cat=>{
+    const ids = byCat[cat].slice().sort((x,y)=>score(x)-score(y));
+    return {cat:cat, id:ids[0], s:score(ids[0])};
+  }).sort((a,b)=>a.s-b.s).slice(0,30);
+  // 同じ分野が続かないよう並べ替える
   const picked = [];
-  const used = new Set();
-  let lastCat = null, lastT = -1;
-  for(const relax of [0,1,2]){
-    for(const i of all){
-      if(picked.length>=30) break;
-      if(used.has(i)) continue;
-      const q = N300.qs[i];
-      if(relax===0 && (q.cat===lastCat || q.t===lastT)) continue;
-      if(relax===1 && q.cat===lastCat) continue;
-      used.add(i); picked.push(i); lastCat = q.cat; lastT = q.t;
-    }
-    if(picked.length>=30) break;
+  const rest = shuffle(cand);
+  let lastT = -1;
+  while(rest.length){
+    let k = rest.findIndex(c=>N300.qs[c.id].t!==lastT);
+    if(k<0) k = 0;
+    const c = rest.splice(k,1)[0];
+    picked.push(c.id);
+    lastT = N300.qs[c.id].t;
   }
   startQuiz(picked, "モニター300問 MIX30", "n300", null);
 }
