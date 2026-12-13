@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>心電図検定3級 YouTubeドリル</title>
+<title>心電図検定3級 ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+
 <style>
-body{font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;margin:0;background:#f4f8f6;color:#222}
+body{font-family:"M PLUS 1p","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;margin:0;background:#f4f8f6;color:#222}
 .wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
-h1{font-size:22px;margin:6px 0 2px}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;margin:6px 0 2px}
 .sub{color:#666;font-size:12.5px;line-height:1.7}
 .panel{background:#fff;border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .panel h2{font-size:16.5px;margin:2px 0 8px}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:4px}
 .mint{background:#dff3e8;color:#0a6c4f}.peach{background:#ffe9dd;color:#9a4a12}.sky{background:#e2edff;color:#2456a6}.lilac{background:#eee6ff;color:#5b3ea8}
-button{background:#0a6c4f;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;margin:3px 2px}
+button{background:#0a6c4f;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;margin:3px 2px}
 button.sub2{background:#e6f2ec;color:#0a6c4f}
 button:disabled{opacity:.45;cursor:default}
 a{color:#0a6c4f}
@@ -34,11 +36,12 @@ a{color:#0a6c4f}
 select{font-size:14px;padding:9px;border-radius:999px;border:1.5px solid #cfd8d3;background:#fff}
 .hidden{display:none}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bigbtn{display:block;width:100%;padding:20px 16px;font-size:20px;border-radius:20px;box-shadow:0 4px 14px rgba(10,108,79,.25)}
+.bigbtn small{display:block;font-size:12.5px;opacity:.9;margin-top:3px}
+.widebtn{display:block;width:100%;padding:14px;font-size:15px}
 </style></head><body><div class="wrap">
-<h1>🫀 心電図検定3級　YouTubeドリル</h1>
-<p class="sub">YouTubeの問題動画を見て、所見と診断をもとにオリジナル5択として作り直したドリルです。波形画像は使わず、所見を文章で提示します。各問に出典動画リンク付き。<br>
-作成日：2026-12-13　作成：Muse（黒須）／ 全<span id="totalN"></span>問</p>
-<div class="row"><a href="./" style="text-decoration:none"><button class="sub2">⬅ 3級入り口へ戻る</button></a></div>
+<h1>🫀 心電図検定3級　ドリル</h1>
+<p class="sub"><a href="./">3級ホーム</a> ｜ <a href="../ecg4/">4級</a>　／　全<span id="totalN"></span>問・所見を文章で提示する5択・各問に出典動画リンク付き</p>
 
 <div id="home">
 <div class="cards">
@@ -47,16 +50,17 @@ select{font-size:14px;padding:9px;border-radius:999px;border:1.5px solid #cfd8d3
 <div class="card"><b id="stWeak">0</b><span>苦手問題</span></div>
 <div class="card"><b id="stDays">0</b><span>学習日数</span></div>
 </div>
-<div class="panel"><h2>🔀 MIXドリル</h2>
-<p class="sub">全分野からランダムに30問。同じ診断が続かないよう並べます。</p>
-<div class="row"><button onclick="startMix()">MIX 30問を開始</button>
-<button class="sub2" onclick="startWeak()">間違えた問題だけ復習</button></div></div>
-<div class="panel"><h2>📚 分野別ドリル</h2>
+<div class="panel">
+<button class="bigbtn" onclick="startMix()">▶ MIX 30問を解く<small>全分野からランダム30問・同じ診断は続かない並び</small></button>
+<div style="height:10px"></div>
+<button class="sub2 widebtn" onclick="startWeak()">間違えた問題だけ復習</button>
+</div>
+<div class="panel"><h2>📚 分野別に解く</h2>
 <div class="row"><select id="catSel"></select>
 <select id="numSel"><option>10</option><option selected>20</option><option>30</option><option value="999">全部</option></select>
 <button onclick="startCat()">開始</button></div>
 <div id="catStats" class="sub"></div></div>
-<div class="panel"><h2>📊 分野別の正解率</h2><div id="stats"></div></div>
+<div class="panel"><details><summary style="cursor:pointer;font-weight:700;font-size:15px">📊 分野別の正解率を見る</summary><div id="stats" style="margin-top:8px"></div></details></div>
 </div>
 
 <div id="quiz" class="hidden">
@@ -197,5 +201,16 @@ function backHome(){
  document.getElementById('home').classList.remove('hidden');
  renderHome();window.scrollTo(0,0);
 }
+function startSource(key){
+ const qs=DATA.filter(q=>q.source.title.includes(key));
+ startSession(shuffle(qs).slice(0,30));
+}
 renderHome();
+(function(){
+ const p=new URLSearchParams(location.search);
+ if(p.get('mode')==='mix')startMix();
+ else if(p.get('mode')==='weak')startWeak();
+ else if(p.get('cat')){const c=p.get('cat');startSession(shuffle(DATA.filter(q=>q.category===c)).slice(0,20));}
+ else if(p.get('source'))startSource(p.get('source'));
+})();
 </script></body></html>
