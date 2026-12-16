@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "border-radius": "10px",
+    "padding": "2px 10px",
+    "font-weight": "600",
+    "color": "=if(@currentField >= 90, '#ffffff', if(@currentField >= 60, '#8a4b00', '#323130'))",
+    "background-color": "=if(@currentField >= 90, '#b8474d', if(@currentField >= 60, '#f7e3b8', 'transparent'))"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField >= 90, 'Warning', if(@currentField >= 60, 'Clock', ''))"
+      },
+      "style": {
+        "padding-right": "6px"
+      }
+    },
+    {
+      "elmType": "span",
+      "txtContent": "=toString(@currentField) + ' 日'"
+    }
+  ]
+}

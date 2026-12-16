@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "border-radius": "10px",
+    "padding": "2px 10px",
+    "color": "#ffffff",
+    "font-weight": "600",
+    "min-width": "48px",
+    "background-color": "=if(@currentField == 1, '#b8474d', if(@currentField == 2, '#c9834a', if(@currentField == 3, '#bfa94a', if(@currentField == 4, '#6f9a63', if(@currentField == 5, '#3f7d6e', '#8a8886')))))"
+  },
+  "txtContent": "=if(@currentField == 1, '1 要注意', if(@currentField == 2, '2 やや低調', if(@currentField == 3, '3 ふつう', if(@currentField == 4, '4 良好', if(@currentField == 5, '5 非常に良好', toString(@currentField))))))"
+}
