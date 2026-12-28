@@ -390,7 +390,7 @@ let slideIdx=-1, slideOrder=[];
 const openingEl=document.getElementById('opening');
 function showSlide(){
   const inner=openingEl.querySelector('.inner');
-  if(slideIdx<0){inner.innerHTML='<div class="deden">ででん！！</div><p>みんなの抱負<br>タップして次へ</p>';return;}
+  if(slideIdx<0){inner.innerHTML='<div style="font-size:110px;line-height:1;animation:pulse .5s infinite alternate">🥁</div><div class="deden">ででん！！</div><p>みんなの抱負<br>タップして次へ</p>';return;}
   if(slideIdx>=slideOrder.length){
     openingEl.classList.add('gone');renderPanels();
     setTimeout(()=>document.getElementById('houfu').scrollIntoView({behavior:'smooth'}),300);return;}
