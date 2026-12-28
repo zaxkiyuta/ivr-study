@@ -156,6 +156,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
     <p class="sub">開くたびに順番が変わる！</p>
     <div class="panels" id="panels"></div>
     <button class="btn blue again" id="reshuffle">もう一回シャッフル</button>
+    <button class="btn again" id="replay" style="background:#111;color:#fff">🥁 ででんをもう一回見る</button>
   </div>
 </section>
 
@@ -382,6 +383,7 @@ function dedenSound(){
       o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.4);});
   }catch(e){}
 }
+document.getElementById('replay').onclick=()=>{slideIdx=-1;slideOrder=[...houfu].sort(()=>Math.random()-.5);openingEl.style.display='grid';openingEl.classList.remove('gone');showSlide();};
 document.getElementById('reshuffle').onclick=()=>{dedenSound();renderPanels();};
 renderPanels();
 
@@ -392,12 +394,13 @@ function showSlide(){
   const inner=openingEl.querySelector('.inner');
   if(slideIdx<0){inner.innerHTML='<div style="font-size:110px;line-height:1;animation:pulse .5s infinite alternate">🥁</div><div class="deden">ででん！！</div><p>みんなの抱負<br>タップして次へ</p>';return;}
   if(slideIdx>=slideOrder.length){
-    openingEl.classList.add('gone');renderPanels();
+    openingEl.classList.add('gone');localStorage.setItem('manza-opening-seen','1');renderPanels();
     setTimeout(()=>document.getElementById('houfu').scrollIntoView({behavior:'smooth'}),300);return;}
   const h=slideOrder[slideIdx];
   inner.innerHTML=`<div class="panel-m show" style="--rot:${(Math.random()*3-1.5)}deg"><span class="who">${h.name}</span><div class="bubble">${h.text}</div><div class="face">${h.face}</div></div><div class="tapnext">${slideIdx+1} / ${slideOrder.length}　タップして次へ ▶</div>`;
 }
 slideOrder=[...houfu].sort(()=>Math.random()-.5);
+if(localStorage.getItem('manza-opening-seen')){openingEl.style.display='none';}
 openingEl.onclick=()=>{dedenSound();slideIdx++;showSlide();};
 showSlide();
 </script>
