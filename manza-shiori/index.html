@@ -148,7 +148,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
 <body>
 <canvas id="snow"></canvas>
 <div class="wrap">
-<div id="opening"><div class="inner"><div class="deden">ででん！！</div><p>万座スノボ旅のしおり<br>タップして開く</p></div></div>
+<div id="opening"><div class="inner"><p>万座スノボ旅のしおり<br>タップして開く</p></div></div>
 <section id="houfu">
   <div class="manga">
     <div class="speedlines"></div>
@@ -396,7 +396,7 @@ let slideIdx=-1, slideOrder=[];
 const openingEl=document.getElementById('opening');
 function showSlide(){
   const inner=openingEl.querySelector('.inner');
-  if(slideIdx<0){const h=slideOrder[0];inner.innerHTML='<div style="font-size:64px;line-height:1.1;letter-spacing:6px"><span style="display:inline-block;animation:pulse .45s infinite alternate">🥁</span><span style="display:inline-block;font-size:150px;animation:pulse .35s infinite alternate">🥁</span><span style="display:inline-block;animation:pulse .45s .15s infinite alternate">🥁</span></div><div style="font-size:44px;letter-spacing:10px">🥁🥁🥁🥁🥁</div><div class="deden">ででん！！</div>'+`<div class="panel-m show" style="--rot:-1deg;margin-top:18px"><span class="who">${h.name}</span><div class="bubble">${h.text}</div><div class="face">${h.face}</div></div><div class="tapnext">タップしてしおりへ ▶</div>`;return;}
+  if(slideIdx<0){const h=slideOrder[0];inner.innerHTML='<div style="font-size:64px;line-height:1.1;letter-spacing:6px"><span style="display:inline-block;animation:pulse .45s infinite alternate">🥁</span><span style="display:inline-block;font-size:150px;animation:pulse .35s infinite alternate">🥁</span><span style="display:inline-block;animation:pulse .45s .15s infinite alternate">🥁</span></div><div style="font-size:44px;letter-spacing:10px">🥁🥁🥁🥁🥁</div>'+`<div class="panel-m show" style="--rot:-1deg;margin-top:18px"><span class="who">${h.name}</span><div class="bubble">${h.text}</div><div class="face">${h.face}</div></div><div class="tapnext">タップしてしおりへ ▶</div>`;return;}
   if(slideIdx>=slideOrder.length){
     openingEl.classList.add('gone');localStorage.setItem('manza-opening-seen','1');renderPanels();
     setTimeout(()=>document.getElementById('houfu').scrollIntoView({behavior:'smooth'}),300);return;}
