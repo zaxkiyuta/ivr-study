@@ -406,7 +406,6 @@ function showSlide(){
   inner.innerHTML=`<div class="panel-m show" style="--rot:${(Math.random()*3-1.5)}deg"><span class="who">${h.name}</span><div class="bubble">${h.text}</div><div class="face">${h.face}</div></div><div class="tapnext">タップしてしおりへ ▶</div>`;
 }
 slideOrder=[houfu[Math.floor(Math.random()*houfu.length)]];
-if(localStorage.getItem('manza-opening-seen')){openingEl.style.display='none';}
 openingEl.onclick=()=>{dedenSound();slideIdx=slideOrder.length;showSlide();};
 showSlide();
 
