@@ -156,7 +156,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
     <p class="sub">開くたびに順番が変わる！</p>
     <div class="panels" id="panels"></div>
     <button class="btn blue again" id="reshuffle">もう一回シャッフル</button>
-    <button class="btn again" id="replay" style="background:#111;color:#fff">🥁 ででんをもう一回見る</button>
+    PLACEHOLDER_REPLAY style="background:#111;color:#fff">🥁 ででんをもう一回見る</button>
   </div>
 </section>
 
@@ -403,6 +403,19 @@ slideOrder=[houfu[Math.floor(Math.random()*houfu.length)]];
 if(localStorage.getItem('manza-opening-seen')){openingEl.style.display='none';}
 openingEl.onclick=()=>{dedenSound();slideIdx++;showSlide();};
 showSlide();
+
+// taiko challenge
+let tCount=0,tStart=0,tTimer=null;
+document.getElementById('taiko').onclick=e=>{
+  const now=Date.now();
+  if(!tStart||now-tStart>10000){tCount=0;tStart=now;
+    clearTimeout(tTimer);
+    tTimer=setTimeout(()=>{const r=tCount>=60?'太鼓の達人級！🏆':tCount>=40?'祭り男！🔥':tCount>=25?'なかなかやる！':'雪に埋もれた…❄️';
+      document.getElementById('taiko-msg').textContent=`結果：${tCount}回　${r}`;tStart=0;},10000);}
+  tCount++;dedenSound();
+  e.currentTarget.style.transform=`scale(${1+Math.min(tCount,50)/160}) rotate(${(Math.random()*14-7)}deg)`;
+  document.getElementById('taiko-msg').textContent=`${tCount}回！ のこり${Math.max(0,10-Math.floor((now-tStart)/1000))}秒`;
+};
 </script>
 </body>
 </html>
