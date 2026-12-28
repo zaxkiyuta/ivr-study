@@ -198,9 +198,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
     <div class="calc-row"><span>新幹線 往復（指定席）</span><span class="price">12,260円</span></div>
     <div class="calc-row"><span>路線バス 往復</span><span class="price">5,900円</span></div>
     <div class="calc-row"><span>リフト券 2日分（会員価格）</span><span class="price">11,100円</span></div>
+    <div class="calc-row"><span>保養施設の補助（後日バック）</span><span class="price" style="color:var(--red)">−10,000円</span></div>
     <div class="calc-row"><span>板・ブーツをレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-board"><span class="track"></span></label></div>
     <div class="calc-row"><span>ウェアもレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-wear"><span class="track"></span></label></div>
-    <div class="total"><div>あなたの合計<small>昼食2回・入湯税は別です</small></div><div class="yen" id="total-yen">47,189円</div></div>
+    <div class="total"><div>あなたの合計<small>保養施設補助10,000円バック後。昼食2回・入湯税は別です</small></div><div class="yen" id="total-yen">37,189円</div></div>
     <p style="font-size:13px;color:var(--sub);margin-top:12px">宿泊費は2予約合計125,502円（66,694円＋58,808円）を7名で割った平均です。リフト券は無料のSEIBU PRINCE CLUB会員で1日500円引きになります。</p>
   </div>
 </section>
@@ -271,7 +272,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   t.classList.add('active');document.getElementById(t.dataset.panel).classList.add('active');});
 
 // calculator
-const base=47189;
+const base=37189;
 function calc(){let total=base;
   if(document.getElementById('opt-board').checked)total+=8000;
   if(document.getElementById('opt-wear').checked)total+=8000;
