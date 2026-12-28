@@ -139,6 +139,10 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
 .panel-m .face{text-align:center;font-size:38px;margin-top:20px}
 .manga .again{position:relative;display:block;margin:22px auto 2px}
 .speedlines{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(17,17,17,.10) 0 1.2deg,transparent 1.2deg 7deg);pointer-events:none}
+
+#opening .panel-m{opacity:1;width:min(92vw,520px);text-align:left}
+#opening .panel-m .bubble{font-size:clamp(24px,6vw,34px)}
+#opening .tapnext{color:#fff;font-weight:900;margin-top:18px;animation:pulse 1s infinite alternate}
 </style>
 </head>
 <body>
@@ -378,11 +382,24 @@ function dedenSound(){
       o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.4);});
   }catch(e){}
 }
-document.getElementById('opening').onclick=e=>{
-  dedenSound();e.currentTarget.classList.add('gone');renderPanels();
-  setTimeout(()=>document.getElementById('houfu').scrollIntoView({behavior:'smooth'}),350);};
 document.getElementById('reshuffle').onclick=()=>{dedenSound();renderPanels();};
 renderPanels();
+
+// tap-through manga opening
+let slideIdx=-1, slideOrder=[];
+const openingEl=document.getElementById('opening');
+function showSlide(){
+  const inner=openingEl.querySelector('.inner');
+  if(slideIdx<0){inner.innerHTML='<div class="deden">ででん！！</div><p>みんなの抱負<br>タップして次へ</p>';return;}
+  if(slideIdx>=slideOrder.length){
+    openingEl.classList.add('gone');renderPanels();
+    setTimeout(()=>document.getElementById('houfu').scrollIntoView({behavior:'smooth'}),300);return;}
+  const h=slideOrder[slideIdx];
+  inner.innerHTML=`<div class="panel-m show" style="--rot:${(Math.random()*3-1.5)}deg"><span class="who">${h.name}</span><div class="bubble">${h.text}</div><div class="face">${h.face}</div></div><div class="tapnext">${slideIdx+1} / ${slideOrder.length}　タップして次へ ▶</div>`;
+}
+slideOrder=[...houfu].sort(()=>Math.random()-.5);
+openingEl.onclick=()=>{dedenSound();slideIdx++;showSlide();};
+showSlide();
 </script>
 </body>
 </html>
