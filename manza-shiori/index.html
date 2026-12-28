@@ -196,14 +196,15 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
   <div class="sec-head"><div class="icon" style="background:var(--yellow)">💰</div><div><h2>1人あたり費用</h2><p>スイッチを切り替えると自分の合計が出ます</p></div></div>
   <div class="card">
     <div class="calc-row"><span>宿泊費（夕朝食付き）</span><span class="price">17,929円<br><small style="color:var(--red)">（保養施設補助で実質7,929円）</small></span></div>
-    <div class="calc-row"><span>新幹線 往復（指定席）</span><span class="price">12,260円</span></div>
-    <div class="calc-row"><span>路線バス 往復</span><span class="price">5,900円</span></div>
+    <div class="calc-row"><span>新幹線 往復（指定席・目安）</span><span class="price">12,260円</span></div>
+    <div class="calc-row"><span>路線バス 往復（目安）</span><span class="price">5,900円</span></div>
     <div class="calc-row"><span>リフト券 2日分（会員価格）</span><span class="price">11,100円</span></div>
     <div class="calc-row"><span>板・ブーツをレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-board"><span class="track"></span></label></div>
     <div class="calc-row"><span>夕食でお酒飲み放題を追加する</span><label class="switch"><input type="checkbox" id="opt-drink"><span class="track"></span></label></div>
     <div class="calc-row"><span>ウェアもレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-wear"><span class="track"></span></label></div>
     <div class="total"><div>あなたの合計<small>宿泊費は補助後の実質で計算。昼食2回・入湯税は別です</small></div><div class="yen" id="total-yen">37,189円</div></div>
-    <p style="font-size:13px;color:var(--sub);margin-top:12px">宿泊費は予約金額をもとにした1人あたりの目安です。リフト券は無料のSEIBU PRINCE CLUB会員で1日500円引きになります。</p>
+    <p style="font-size:14px;font-weight:800;color:var(--blue);margin-top:14px">🚃 交通費は自分次第です。PASMO・Suicaにチャージしておいてください（路線バスでも使えます）。</p>
+    <p style="font-size:13px;color:var(--sub);margin-top:8px">宿泊費は予約金額をもとにした1人あたりの目安です。リフト券は無料のSEIBU PRINCE CLUB会員で1日500円引きになります。</p>
   </div>
 </section>
 
@@ -269,7 +270,7 @@ document.querySelectorAll('#opt-board,#opt-wear,#opt-drink').forEach(x=>x.onchan
 
 // checklist
 const items=[
- 'ゴーグル（レンタルなし）','手袋（レンタルなし）','ウェア（借りない人）','板・ブーツ（持っている人）',
+ 'PASMO・Suicaにチャージ','ゴーグル（レンタルなし）','手袋（レンタルなし）','ウェア（借りない人）','板・ブーツ（持っている人）',
  'タオル（2日目の温泉用）','着替え・下着','防寒着・帽子・ネックウォーマー','日焼け止め・リップ',
  '現金少し（入湯税・昼食）','スマホ充電器','常備薬・湿布','帰りの着替えを分けておく'];
 const list=document.getElementById('checklist');
