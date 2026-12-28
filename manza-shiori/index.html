@@ -185,7 +185,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
   <div class="sec-head"><div class="icon" style="background:var(--pink)">♨️</div><div><h2>宿と食事</h2><p>万座温泉 日進舘</p></div></div>
   <div class="grid">
     <div class="mini" style="--c:var(--pink)"><div class="emoji">🛏️</div><h3>部屋</h3><p>別館和室8〜10畳（禁煙、トイレ・洗面所付き）ほか</p></div>
-    <div class="mini" style="--c:var(--yellow)"><div class="emoji">🍽️</div><h3>食事はバイキング</h3><p>夕食は和・洋・中約40種＋鉄板焼き、朝食は和洋ビュッフェ。お部屋食はありません。</p></div>
+    <div class="mini" style="--c:var(--yellow)"><div class="emoji">🍽️</div><h3>食事はバイキング</h3><p>夕食は和・洋・中約40種＋鉄板焼き、朝食は和洋ビュッフェ。ソフトドリンクは飲み放題。お酒は別料金で、セルフ飲み放題（90分1,280円目安）を現地で追加できます。</p></div>
     <div class="mini" style="--c:var(--sky)"><div class="emoji">♨️</div><h3>温泉</h3><p>乳白色の硫黄泉。チェックアウト後も帰る前に入浴できる案内あり。タオルは各自用意が安心。</p></div>
     <div class="mini" style="--c:var(--red)"><div class="emoji">🎉</div><h3>保養施設補助</h3><p>保養施設のため、後日<strong>10,000円バック</strong>あり。費用の合計は補助を引いた金額で表示しています。</p></div>
     <div class="mini" style="--c:var(--mint)"><div class="emoji">🎿</div><h3>レンタル</h3><p>宿泊者限定、受付8:15〜15:00。板・ブーツ48時間8,000円、ウェア48時間8,000円。ゴーグル・手袋はレンタルなし。</p></div>
@@ -201,6 +201,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
     <div class="calc-row"><span>リフト券 2日分（会員価格）</span><span class="price">11,100円</span></div>
     <div class="calc-row"><span>保養施設の補助（後日バック）</span><span class="price" style="color:var(--red)">−10,000円</span></div>
     <div class="calc-row"><span>板・ブーツをレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-board"><span class="track"></span></label></div>
+    <div class="calc-row"><span>夕食でお酒飲み放題を追加する</span><label class="switch"><input type="checkbox" id="opt-drink"><span class="track"></span></label></div>
     <div class="calc-row"><span>ウェアもレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-wear"><span class="track"></span></label></div>
     <div class="total"><div>あなたの合計<small>保養施設補助10,000円バック後。昼食2回・入湯税は別です</small></div><div class="yen" id="total-yen">37,189円</div></div>
     <p style="font-size:13px;color:var(--sub);margin-top:12px">宿泊費は予約金額をもとにした1人あたりの目安です。リフト券は無料のSEIBU PRINCE CLUB会員で1日500円引きになります。</p>
@@ -263,8 +264,9 @@ const base=37189;
 function calc(){let total=base;
   if(document.getElementById('opt-board').checked)total+=8000;
   if(document.getElementById('opt-wear').checked)total+=8000;
+  if(document.getElementById('opt-drink').checked)total+=1280;
   document.getElementById('total-yen').textContent=total.toLocaleString()+'円';}
-document.querySelectorAll('#opt-board,#opt-wear').forEach(x=>x.onchange=calc);calc();
+document.querySelectorAll('#opt-board,#opt-wear,#opt-drink').forEach(x=>x.onchange=calc);calc();
 
 // checklist
 const items=[
