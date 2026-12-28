@@ -387,8 +387,6 @@ function dedenSound(){
       o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.4);});
   }catch(e){}
 }
-document.getElementById('replay').onclick=()=>{slideIdx=-1;slideOrder=[houfu[Math.floor(Math.random()*houfu.length)]];openingEl.style.display='grid';openingEl.classList.remove('gone');showSlide();};
-document.getElementById('reshuffle').onclick=()=>{dedenSound();renderPanels();};
 renderPanels();
 
 // tap-through manga opening
