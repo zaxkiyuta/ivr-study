@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万座スノボ旅のしおり｜2027.1.10–11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17324a; --sub:#5a7186; --bg:#eef6f8; --card:#ffffff;
+  --blue:#1b7fb8; --sky:#7fd0e8; --mint:#bfe8d8; --pink:#ffc7d6; --yellow:#ffe29a; --peach:#ffd9b8; --lav:#d9d2f5;
+  --red:#e05260; --radius:22px;
+  --shadow:0 10px 28px rgba(23,50,74,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"M PLUS 1p",sans-serif;color:var(--ink);background:linear-gradient(180deg,#dff2f8 0%,var(--bg) 340px,#f7fbfb 100%);line-height:1.65;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 80px;position:relative;z-index:1}
+h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif}
+/* hero */
+.hero{text-align:center;padding:52px 10px 8px;position:relative}
+.hero .badge{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.18em;padding:6px 18px;border-radius:999px}
+.hero h1{font-size:clamp(38px,9vw,64px);font-weight:900;line-height:1.15;margin:16px 0 6px}
+.hero h1 .accent{color:var(--blue)}
+.hero .dates{font-size:clamp(16px,4vw,21px);font-weight:800;color:var(--sub)}
+.hero .route{margin-top:14px;font-weight:700;font-size:15px}
+.hero .route span{background:#fff;border:2px solid var(--sky);border-radius:999px;padding:3px 14px;display:inline-block;margin:2px}
+.mountain{width:100%;max-width:720px;margin:10px auto 0;display:block}
+/* countdown */
+.count{display:flex;gap:10px;justify-content:center;margin:22px 0 6px;flex-wrap:wrap}
+.count .box{background:var(--ink);color:#fff;border-radius:16px;min-width:78px;padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
+.count .num{font-family:"Zen Maru Gothic";font-size:32px;font-weight:900;line-height:1.1}
+.count .lab{font-size:11px;letter-spacing:.2em;opacity:.8}
+.count-msg{text-align:center;font-weight:800;color:var(--blue);margin-bottom:8px}
+/* nav chips */
+.nav{position:sticky;top:10px;z-index:40;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}
+.nav a{background:#fff;color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(23,50,74,.14);border:2px solid transparent}
+.nav a:hover{border-color:var(--sky)}
+section{margin:34px 0}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-head .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none;box-shadow:var(--shadow)}
+.sec-head h2{font-size:26px;font-weight:900}
+.sec-head p{color:var(--sub);font-size:13px;font-weight:700}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+/* tabs */
+.tabs{display:flex;gap:8px;margin-bottom:0}
+.tab{flex:1;border:none;cursor:pointer;font-family:"Zen Maru Gothic";font-weight:900;font-size:17px;padding:14px 6px;border-radius:18px 18px 0 0;background:#d7e9f0;color:var(--sub);transition:.2s}
+.tab.active{background:#fff;color:var(--ink)}
+.tab small{display:block;font-size:12px;font-weight:700}
+.panel{background:#fff;border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:10px 22px 22px;display:none}
+.panel.active{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+/* timeline */
+.tl{position:relative;margin-top:14px;padding-left:8px}
+.tl:before{content:"";position:absolute;left:63px;top:8px;bottom:8px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,var(--sky) 0 8px,transparent 8px 16px)}
+.ev{display:flex;gap:16px;padding:10px 0;position:relative;align-items:flex-start}
+.ev .time{width:52px;flex:none;text-align:right;font-family:"Zen Maru Gothic";font-weight:900;font-size:16px;padding-top:8px}
+.ev .dot{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#fff;border:3px solid var(--sky);z-index:1}
+.ev .body{flex:1;background:#f4fafc;border-radius:16px;padding:10px 14px}
+.ev .body b{font-size:16px}
+.ev .body p{font-size:13.5px;color:var(--sub)}
+.ev.hot .dot{border-color:var(--red);background:#fff0f2}
+.ev.hot .body{background:#fff0f2}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 10px;border-radius:999px;vertical-align:2px;margin-left:6px}
+.tag.red{background:var(--red);color:#fff}.tag.blue{background:var(--blue);color:#fff}.tag.yellow{background:var(--yellow)}
+/* grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mini{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;position:relative;overflow:hidden}
+.mini:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--c,var(--sky))}
+.mini .emoji{font-size:34px}
+.mini h3{font-size:18px;margin:6px 0 4px}
+.mini p{font-size:14px;color:var(--sub)}
+.mini .big{font-family:"Zen Maru Gothic";font-size:26px;font-weight:900;color:var(--ink)}
+/* calculator */
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:2px dashed #e2eef3;font-size:15px}
+.calc-row:last-of-type{border-bottom:none}
+.calc-row .price{font-weight:800;white-space:nowrap}
+.switch{position:relative;width:54px;height:30px;flex:none;cursor:pointer}
+.switch input{display:none}
+.switch .track{position:absolute;inset:0;background:#cfdde6;border-radius:999px;transition:.2s}
+.switch .track:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:var(--blue)}
+.switch input:checked + .track:after{left:27px}
+.total{background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.total .yen{font-family:"Zen Maru Gothic";font-size:34px;font-weight:900}
+.total small{opacity:.75;display:block;font-size:12px}
+/* checklist / stamps */
+.check{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:13px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(23,50,74,.08);cursor:pointer;font-weight:700;user-select:none}
+.check .box{width:30px;height:30px;flex:none;border-radius:9px;border:3px solid var(--sky);display:grid;place-items:center;font-size:18px;color:#fff;transition:.15s}
+.check.done .box{background:var(--blue);border-color:var(--blue)}
+.check.done .label{color:var(--sub);text-decoration:line-through}
+.check .stamp{margin-left:auto;font-family:"Zen Maru Gothic";font-weight:900;color:var(--red);border:3px solid var(--red);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:13px;transform:rotate(-14deg) scale(0);transition:.25s cubic-bezier(.2,1.6,.4,1);flex:none}
+.check.done .stamp{transform:rotate(-14deg) scale(1)}
+.progress{height:16px;background:#dcebf1;border-radius:999px;overflow:hidden;margin:6px 0 16px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));border-radius:999px;transition:width .4s}
+/* omikuji */
+.omikuji{text-align:center;background:linear-gradient(160deg,#fff7e8,#ffeef3)}
+.omikuji .box-emoji{font-size:64px;display:inline-block}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(5deg)}}
+.btn{border:none;cursor:pointer;font-family:"Zen Maru Gothic";font-weight:900;font-size:17px;color:#fff;background:var(--red);padding:13px 34px;border-radius:999px;box-shadow:0 8px 20px rgba(224,82,96,.35);transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:var(--blue);box-shadow:0 8px 20px rgba(27,127,184,.35)}
+.result{display:none;margin-top:20px;background:#fff;border:3px dashed var(--red);border-radius:18px;padding:20px;animation:fade .4s}
+.result .rank{font-family:"Zen Maru Gothic";font-size:44px;font-weight:900;color:var(--red)}
+.result p{font-weight:700;margin-top:4px}
+.result .lucky{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.result .lucky span{background:#fff4d6;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800}
+/* notes */
+.note{background:#fffbe9;border:2px dashed #e8cf7a;border-radius:18px;padding:16px 20px;font-size:14.5px}
+.note b{color:#9a7b14}
+ul.plain{list-style:none}
+ul.plain li{padding:5px 0 5px 26px;position:relative;font-size:15px}
+ul.plain li:before{content:"❄";position:absolute;left:0;color:var(--blue)}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-weight:700}
+.steam{position:relative}
+@media(max-width:560px){.ev .time{width:44px;font-size:14px}.tl:before{left:55px}.count .box{min-width:66px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">7名・1泊2日</span>
+  <h1>万座<span class="accent">スノボ</span>旅<br>のしおり</h1>
+  <p class="dates">2027年1月10日（日）― 11日（月・祝）</p>
+  <p class="route"><span>🚄 東京</span>→<span>軽井沢</span>→<span>🚌 万座温泉</span>→<span>🏂 スキー場</span>→<span>♨️ 日進舘</span></p>
+  <svg class="mountain" viewBox="0 0 720 150" aria-hidden="true">
+    <polygon points="0,150 180,30 300,150" fill="#bfe0ee"/>
+    <polygon points="140,150 360,10 560,150" fill="#8fcbe4"/>
+    <polygon points="330,32 360,10 392,34 372,26 358,40 346,26" fill="#ffffff"/>
+    <polygon points="430,150 590,55 720,150" fill="#cdeaf3"/>
+    <polygon points="566,72 590,55 614,74 598,66 588,78 578,66" fill="#ffffff"/>
+    <circle cx="640" cy="34" r="20" fill="#ffe29a"/>
+    <text x="352" y="96" font-size="26">🏂</text>
+    <text x="120" y="118" font-size="20">🌲</text>
+    <text x="610" y="124" font-size="20">🌲</text>
+  </svg>
+  <div class="count" id="countdown">
+    <div class="box"><div class="num" id="cd-d">--</div><div class="lab">DAYS</div></div>
+    <div class="box"><div class="num" id="cd-h">--</div><div class="lab">HOURS</div></div>
+    <div class="box"><div class="num" id="cd-m">--</div><div class="lab">MIN</div></div>
+    <div class="box"><div class="num" id="cd-s">--</div><div class="lab">SEC</div></div>
+  </div>
+  <p class="count-msg" id="count-msg">東京駅集合まで、あと少し！</p>
+</header>
+
+<nav class="nav">
+  <a href="#plan">🗓 行程</a><a href="#stay">♨️ 宿と食事</a><a href="#cost">💰 費用</a><a href="#check">🎒 持ち物</a><a href="#omikuji">🎋 おみくじ</a>
+</nav>
+
+<section id="plan">
+  <div class="sec-head"><div class="icon" style="background:var(--sky)">🗓</div><div><h2>行程</h2><p>タブを押して1日目・2日目を切り替え</p></div></div>
+  <div class="tabs">
+    <button class="tab active" data-panel="day1">1日目<small>1月10日（日）・移動と初滑り</small></button>
+    <button class="tab" data-panel="day2">2日目<small>1月11日（月・祝）・滑って温泉</small></button>
+  </div>
+
+  <div class="panel active" id="day1"><div class="tl">
+    <div class="ev hot"><div class="time">9:44</div><div class="dot">🚄</div><div class="body"><b>東京駅発 あさま607号</b><span class="tag red">集合は早めに</span><p>11:02 軽井沢駅着。指定席の手配は要確認。</p></div></div>
+    <div class="ev"><div class="time">11:02</div><div class="dot">🍜</div><div class="body"><b>軽井沢で昼食（48分）</b><p>候補は「信州十割そば てん 軽井沢」（北口徒歩約3分）。11:40には店を出て北口①番のりばへ。</p></div></div>
+    <div class="ev hot"><div class="time">11:50</div><div class="dot">🚌</div><div class="body"><b>路線バス発</b><span class="tag red">乗り遅れ注意</span><p>軽井沢駅北口①番 → 13:37 万座バスターミナル着（2,950円）。次の便だと滑る時間がなくなります。</p></div></div>
+    <div class="ev"><div class="time">13:37</div><div class="dot">🏨</div><div class="body"><b>万座バスターミナル着 → 日進舘へ</b><p>宿の迎えを手配予定（要確認）。荷物預け・着替え・レンタル受付（受付は15:00まで）。</p></div></div>
+    <div class="ev"><div class="time">14:15</div><div class="dot">🚐</div><div class="body"><b>無料送迎でスキー場へ</b><p>事前予約不要。リフト券は4時間券（会員5,300円／通常5,800円）。</p></div></div>
+    <div class="ev"><div class="time">14:30</div><div class="dot">🏂</div><div class="body"><b>スノーボード 約2時間</b><p>16:30まで。ナイター営業はありません。</p></div></div>
+    <div class="ev"><div class="time">16:40</div><div class="dot">🚐</div><div class="body"><b>送迎で日進舘へ戻る</b><p>土日祝は17:10発もあります。</p></div></div>
+    <div class="ev"><div class="time">夜</div><div class="dot">♨️</div><div class="body"><b>温泉と夕食バイキング</b><p>和・洋・中約40種＋ライブキッチンの鉄板焼き。食事の時間は要確認。</p></div></div>
+  </div></div>
+
+  <div class="panel" id="day2"><div class="tl">
+    <div class="ev"><div class="time">朝</div><div class="dot">🍳</div><div class="body"><b>朝食バイキング・チェックアウト精算</b><p>和洋ビュッフェ。チェックアウトは10:00なので、先に精算と荷物整理を済ませます。</p></div></div>
+    <div class="ev"><div class="time">9:00</div><div class="dot">🚐</div><div class="body"><b>無料送迎でスキー場へ</b><p>リフト券は1日券（会員5,800円／通常6,300円）。</p></div></div>
+    <div class="ev"><div class="time">9:10</div><div class="dot">🏂</div><div class="body"><b>スノーボード 15:00まで</b><p>昼食はスキー場で。15時で切り上げるのがこの日の約束です。</p></div></div>
+    <div class="ev hot"><div class="time">15:10</div><div class="dot">🚐</div><div class="body"><b>送迎で日進舘へ</b><span class="tag red">ここが勝負</span><p>次の送迎は16:40で、帰りのバスに間に合いません。</p></div></div>
+    <div class="ev"><div class="time">15:20</div><div class="dot">♨️</div><div class="body"><b>温泉・着替え・荷物整理</b><p>チェックアウト後も入浴できる案内あり（タオルは各自用意）。更衣室は17:00まで。</p></div></div>
+    <div class="ev hot"><div class="time">16:40</div><div class="dot">🚌</div><div class="body"><b>万座バスターミナル発 路線バス</b><span class="tag red">最終便</span><p>16:25ごろ宿を出発。18:30ごろ軽井沢駅着（2,950円）。</p></div></div>
+    <div class="ev"><div class="time">18:57</div><div class="dot">🚄</div><div class="body"><b>軽井沢駅発 はくたか572号</b><p>20:00 東京駅着。バスが遅れたら19:40発あさま630号（20:52東京着）が予備です。</p></div></div>
+  </div></div>
+</section>
+
+<section id="stay">
+  <div class="sec-head"><div class="icon" style="background:var(--pink)">♨️</div><div><h2>宿と食事</h2><p>万座温泉 日進舘・7名2室</p></div></div>
+  <div class="grid">
+    <div class="mini" style="--c:var(--pink)"><div class="emoji">🛏️</div><h3>部屋</h3><p>勇太さん予約分：4名・別館和室8〜10畳（禁煙、トイレ・洗面所付き）<br>岩川さん予約分：3名・1室（部屋タイプ要確認）</p></div>
+    <div class="mini" style="--c:var(--yellow)"><div class="emoji">🍽️</div><h3>食事はバイキング</h3><p>夕食は和・洋・中約40種＋鉄板焼き、朝食は和洋ビュッフェ。お部屋食はありません。</p></div>
+    <div class="mini" style="--c:var(--sky)"><div class="emoji">♨️</div><h3>温泉</h3><p>乳白色の硫黄泉。チェックアウト後も帰る前に入浴できる案内あり。タオルは各自用意が安心。</p></div>
+    <div class="mini" style="--c:var(--mint)"><div class="emoji">🎿</div><h3>レンタル</h3><p>宿泊者限定、受付8:15〜15:00。板・ブーツ48時間8,000円、ウェア48時間8,000円。ゴーグル・手袋はレンタルなし。</p></div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="sec-head"><div class="icon" style="background:var(--yellow)">💰</div><div><h2>1人あたり費用</h2><p>スイッチを切り替えると自分の合計が出ます</p></div></div>
+  <div class="card">
+    <div class="calc-row"><span>宿泊費（7名平均・夕朝食付き）</span><span class="price">17,929円</span></div>
+    <div class="calc-row"><span>新幹線 往復（指定席）</span><span class="price">12,260円</span></div>
+    <div class="calc-row"><span>路線バス 往復</span><span class="price">5,900円</span></div>
+    <div class="calc-row"><span>リフト券 2日分（会員価格）</span><span class="price">11,100円</span></div>
+    <div class="calc-row"><span>板・ブーツをレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-board"><span class="track"></span></label></div>
+    <div class="calc-row"><span>ウェアもレンタルする（48時間）</span><label class="switch"><input type="checkbox" id="opt-wear"><span class="track"></span></label></div>
+    <div class="total"><div>あなたの合計<small>昼食2回・入湯税は別です</small></div><div class="yen" id="total-yen">47,189円</div></div>
+    <p style="font-size:13px;color:var(--sub);margin-top:12px">宿泊費は2予約合計125,502円（66,694円＋58,808円）を7名で割った平均です。リフト券は無料のSEIBU PRINCE CLUB会員で1日500円引きになります。</p>
+  </div>
+</section>
+
+<section id="check">
+  <div class="sec-head"><div class="icon" style="background:var(--mint)">🎒</div><div><h2>持ち物チェック</h2><p>タップすると「済」スタンプが押されます</p></div></div>
+  <div class="progress"><div id="prog-bar"></div></div>
+  <div id="checklist"></div>
+  <p id="prog-msg" style="font-weight:800;color:var(--blue);text-align:center"></p>
+</section>
+
+<section id="omikuji">
+  <div class="sec-head"><div class="icon" style="background:var(--lav)">🎋</div><div><h2>旅のおみくじ</h2><p>出発前に運試し。何度でも引けます</p></div></div>
+  <div class="card omikuji">
+    <div class="box-emoji" id="omikuji-box">🎍</div>
+    <p style="font-weight:800;margin:8px 0 16px">箱を振って、今日の運勢を引こう</p>
+    <button class="btn" id="draw">おみくじを引く</button>
+    <div class="result" id="result">
+      <div class="rank" id="rank">大吉</div>
+      <p id="fortune"></p>
+      <div class="lucky"><span id="lucky-item"></span><span id="lucky-color"></span><span id="lucky-action"></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="icon" style="background:var(--peach)">📌</div><div><h2>出発前の確認</h2><p>決まったらこのしおりを更新します</p></div></div>
+  <div class="note">
+    <ul class="plain">
+      <li>旧予約（8名・予約番号18522）のキャンセル状況</li>
+      <li>岩川さん予約分の完了確認と部屋タイプ</li>
+      <li>新幹線の指定席（行き9:44発・帰り18:57発、7名分）</li>
+      <li>軽井沢の昼食店の予約</li>
+      <li>レンタルする人数（板・ブーツ／ウェア）とサイズ</li>
+      <li>宿への連絡：13:37到着の迎え、チェックイン前の荷物預け、16:40バスへの送り、食事の時間</li>
+      <li>参加者7名の名前と部屋割り、宿泊費を均等に割るかどうか</li>
+    </ul>
+  </div>
+</section>
+
+<footer>万座スノボ旅のしおり｜2026年12月28日作成<br>時刻・料金は作成時点の案内です。当日のダイヤと現地案内で最終確認してください。</footer>
+</div>
+
+<script>
+// snow
+const cv=document.getElementById('snow'),ctx=cv.getContext('2d');let W,H,flakes=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  flakes=Array.from({length:Math.min(140,W/8)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*.9+.35,ph:Math.random()*6.28}));}
+resize();addEventListener('resize',resize);
+(function loop(t){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.9)';
+  for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.5;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();}
+  requestAnimationFrame(loop);})(0);
+
+// countdown to 2027-01-10 09:44 JST
+const target=new Date('2027-01-10T09:44:00+09:00');
+function tick(){const diff=target-Date.now();
+  if(diff<=0){document.getElementById('count-msg').textContent='出発の日です。いってらっしゃい！🏂';return;}
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  cd('cd-d',d);cd('cd-h',h);cd('cd-m',m);cd('cd-s',s);}
+function cd(id,v){document.getElementById(id).textContent=String(v).padStart(2,'0');}
+tick();setInterval(tick,1000);
+
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.panel).classList.add('active');});
+
+// calculator
+const base=47189;
+function calc(){let total=base;
+  if(document.getElementById('opt-board').checked)total+=8000;
+  if(document.getElementById('opt-wear').checked)total+=8000;
+  document.getElementById('total-yen').textContent=total.toLocaleString()+'円';}
+document.querySelectorAll('#opt-board,#opt-wear').forEach(x=>x.onchange=calc);calc();
+
+// checklist
+const items=[
+ 'ゴーグル（レンタルなし）','手袋（レンタルなし）','ウェア（借りない人）','板・ブーツ（持っている人）',
+ 'タオル（2日目の温泉用）','着替え・下着','防寒着・帽子・ネックウォーマー','日焼け止め・リップ',
+ '現金少し（入湯税・昼食）','スマホ充電器','常備薬・湿布','帰りの着替えを分けておく'];
+const list=document.getElementById('checklist');
+const saved=JSON.parse(localStorage.getItem('manza-check')||'[]');
+items.forEach((label,i)=>{
+  const div=document.createElement('div');div.className='check'+(saved.includes(i)?' done':'');
+  div.innerHTML=`<span class="box">${saved.includes(i)?'✓':''}</span><span class="label">${label}</span><span class="stamp">済</span>`;
+  div.onclick=()=>{div.classList.toggle('done');
+    div.querySelector('.box').textContent=div.classList.contains('done')?'✓':'';
+    const now=[...list.children].map((c,j)=>c.classList.contains('done')?j:-1).filter(j=>j>=0);
+    localStorage.setItem('manza-check',JSON.stringify(now));progress();};
+  list.appendChild(div);});
+function progress(){const done=list.querySelectorAll('.done').length;
+  document.getElementById('prog-bar').style.width=(done/items.length*100)+'%';
+  document.getElementById('prog-msg').textContent=
+    done===items.length?'🎉 準備完了！あとは寝坊しないだけ':`${done} / ${items.length} 準備できました`;}
+progress();
+
+// omikuji
+const fortunes=[
+ ['大吉','パウダースノーと快晴。最高の一本が滑れる日。転んでも笑って起き上がれる。'],
+ ['大吉','温泉の湯気が味方する。滑りも食事も絶好調の一日。'],
+ ['中吉','午前中は慎重に、午後から調子が上がる。リフトの列も短め。'],
+ ['中吉','仲間の誰かが面白い転び方をする。写真の準備を。'],
+ ['小吉','寒さ対策をしっかりすれば吉。ホットドリンクが効く。'],
+ ['小吉','無理のないペースが正解。温泉でゆっくり回復しよう。'],
+ ['吉','バスも新幹線も順調。昼食のそばが当たり。'],
+ ['吉','新しいコースに挑戦すると発見がある。']];
+const luckyItems=['カイロ','チョコレート','温かいお茶','替えの靴下','リップクリーム','小さなタオル','飴玉','絆創膏'];
+const luckyColors=['空色','雪の白','夕焼けオレンジ','温泉の乳白色','深緑','桜色','黄色'];
+const luckyActions=['朝一番に深呼吸','仲間に声をかける','滑る前にストレッチ','温泉で肩までつかる','写真を1枚撮る','水分をこまめに取る','早めに寝る'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+document.getElementById('draw').onclick=()=>{
+  const box=document.getElementById('omikuji-box');
+  box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+  setTimeout(()=>{const f=pick(fortunes);
+    document.getElementById('rank').textContent=f[0];
+    document.getElementById('fortune').textContent=f[1];
+    document.getElementById('lucky-item').textContent='🎁 ラッキーアイテム：'+pick(luckyItems);
+    document.getElementById('lucky-color').textContent='🎨 ラッキーカラー：'+pick(luckyColors);
+    document.getElementById('lucky-action').textContent='✨ ラッキーアクション：'+pick(luckyActions);
+    document.getElementById('result').style.display='block';},520);};
+</script>
+</body>
+</html>
