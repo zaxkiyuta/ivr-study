@@ -117,11 +117,44 @@ ul.plain li:before{content:"❄";position:absolute;left:0;color:var(--blue)}
 footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-weight:700}
 .steam{position:relative}
 @media(max-width:560px){.ev .time{width:44px;font-size:14px}.tl:before{left:55px}.count .box{min-width:66px}}
+
+/* manga opening */
+#opening{position:fixed;inset:0;z-index:90;background:#111;display:grid;place-items:center;cursor:pointer;transition:opacity .5s}
+#opening.gone{opacity:0;pointer-events:none}
+#opening .inner{text-align:center;color:#fff;padding:20px}
+#opening .deden{font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(44px,13vw,84px);letter-spacing:.08em;text-shadow:4px 4px 0 var(--red);animation:pulse 1s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+#opening p{font-weight:800;margin-top:14px;opacity:.85}
+.manga{background:#fff;border:4px solid #111;border-radius:6px;box-shadow:8px 8px 0 #111;padding:22px 18px;position:relative;overflow:hidden}
+.manga:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#dbe9f0 1.6px,transparent 1.7px);background-size:14px 14px;opacity:.55}
+.manga h2{position:relative;font-size:30px;font-weight:900;text-align:center;letter-spacing:.12em}
+.manga .sub{position:relative;text-align:center;font-weight:800;color:var(--sub);margin-bottom:18px}
+.panels{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.panel-m{border:3.5px solid #111;background:#fff;padding:20px 16px 16px;position:relative;min-height:170px;opacity:0}
+.panel-m.show{animation:slam .45s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes slam{0%{opacity:0;transform:scale(1.7) rotate(var(--rot));}60%{opacity:1;transform:scale(.94) rotate(var(--rot));}100%{opacity:1;transform:scale(1) rotate(var(--rot));}}
+.panel-m .who{position:absolute;top:-14px;left:12px;background:#111;color:#fff;font-family:"Zen Maru Gothic";font-weight:900;padding:2px 16px;font-size:16px;transform:rotate(-2deg)}
+.bubble{position:relative;background:#fff;border:3px solid #111;border-radius:50%/42%;padding:26px 20px;text-align:center;font-family:"Zen Maru Gothic";font-weight:900;font-size:20px;line-height:1.5;margin-top:8px}
+.bubble:after{content:"";position:absolute;bottom:-16px;left:50%;width:22px;height:22px;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:translateX(-50%) rotate(45deg) skew(12deg,12deg)}
+.panel-m .face{text-align:center;font-size:38px;margin-top:20px}
+.manga .again{position:relative;display:block;margin:22px auto 2px}
+.speedlines{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(17,17,17,.10) 0 1.2deg,transparent 1.2deg 7deg);pointer-events:none}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <div class="wrap">
+<div id="opening"><div class="inner"><div class="deden">ででん！！</div><p>万座スノボ旅のしおり<br>タップして開く</p></div></div>
+<section id="houfu">
+  <div class="manga">
+    <div class="speedlines"></div>
+    <h2>みんなの抱負</h2>
+    <p class="sub">開くたびに順番が変わる！</p>
+    <div class="panels" id="panels"></div>
+    <button class="btn blue again" id="reshuffle">もう一回シャッフル</button>
+  </div>
+</section>
+
 
 <header class="hero">
   <span class="badge">1泊2日</span>
@@ -149,7 +182,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;font-we
 </header>
 
 <nav class="nav">
-  <a href="#plan">🗓 行程</a><a href="#stay">♨️ 宿と食事</a><a href="#cost">💰 費用</a><a href="#check">🎒 持ち物</a><a href="#omikuji">🎋 おみくじ</a>
+  <a href="#houfu">🔥 抱負</a><a href="#plan">🗓 行程</a><a href="#stay">♨️ 宿と食事</a><a href="#cost">💰 費用</a><a href="#check">🎒 持ち物</a><a href="#omikuji">🎋 おみくじ</a>
 </nav>
 
 <section id="plan">
@@ -313,6 +346,42 @@ document.getElementById('draw').onclick=()=>{
     document.getElementById('lucky-color').textContent='🎨 ラッキーカラー：'+pick(luckyColors);
     document.getElementById('lucky-action').textContent='✨ ラッキーアクション：'+pick(luckyActions);
     document.getElementById('result').style.display='block';},520);};
+
+// manga aspirations (edit names/texts here)
+const houfu=[
+ {name:'勇太',text:'抱負をここに入れる',face:'🏂'},
+ {name:'岩川',text:'抱負をここに入れる',face:'⛷️'},
+ {name:'募集中',text:'あなたの抱負を待っている！',face:'♨️'},
+ {name:'募集中',text:'今年こそ決める一本！',face:'❄️'},
+ {name:'募集中',text:'温泉で全回復する！',face:'🍺'},
+ {name:'募集中',text:'転んでも笑って起きる！',face:'🌨️'}];
+const faces=['🏂','⛷️','♨️','❄️','🍺','🌨️','🎿','🔥'];
+function renderPanels(){
+  const arr=[...houfu].sort(()=>Math.random()-.5);
+  const box=document.getElementById('panels');box.innerHTML='';
+  arr.forEach((h,i)=>{
+    const d=document.createElement('div');d.className='panel-m';
+    d.style.setProperty('--rot',(Math.random()*3-1.5)+'deg');
+    d.innerHTML=`<span class="who">${h.name}</span><div class="bubble">${h.text}</div><div class="face">${h.face||faces[i%faces.length]}</div>`;
+    box.appendChild(d);
+    setTimeout(()=>d.classList.add('show'),i*260);
+  });
+}
+function dedenSound(){
+  try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+    [0,.28].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();
+      o.type='sine';o.frequency.setValueAtTime(i?70:95,ac.currentTime+t);
+      o.frequency.exponentialRampToValueAtTime(38,ac.currentTime+t+.32);
+      g.gain.setValueAtTime(.9,ac.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.38);
+      o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.4);});
+  }catch(e){}
+}
+document.getElementById('opening').onclick=e=>{
+  dedenSound();e.currentTarget.classList.add('gone');renderPanels();
+  setTimeout(()=>document.getElementById('houfu').scrollIntoView({behavior:'smooth'}),350);};
+document.getElementById('reshuffle').onclick=()=>{dedenSound();renderPanels();};
+renderPanels();
 </script>
 </body>
 </html>
